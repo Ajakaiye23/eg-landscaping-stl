@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EG Landscaping &amp; Lawn Care | St. Louis, MO</title>
+<meta name="description" content="EG Landscaping &amp; Lawn Care — full-service lawn care, landscape design, mulch, retaining walls and seasonal cleanup across the St. Louis area. Free estimates. (314) 609-6682.">
+<meta name="keywords" content="landscaping St. Louis, lawn care, landscape design, mulch, retaining walls, sod, EG Landscaping">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1d3b2a">
+<link rel="canonical" href="https://ajakaiye23.github.io/eg-landscaping-stl/">
+<meta property="og:type" content="business.business">
+<meta property="og:title" content="EG Landscaping &amp; Lawn Care | St. Louis, MO">
+<meta property="og:description" content="Full-service lawn care &amp; landscape design across the St. Louis area. Free estimates.">
+<meta property="og:url" content="https://ajakaiye23.github.io/eg-landscaping-stl/">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pine:#1d3b2a;--pine2:#152c20;--moss:#4f8a3f;--leaf:#7cb342;--terra:#c97a40;--terra2:#b3672f;
+  --cream:#f5f0e6;--cream2:#ece4d4;--bark:#2c2016;--stone:#e7e1d4;--ink:#23291f;--mut:#6f7a64;
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;overflow-x:hidden;line-height:1.6}
+.wrap{max-width:1180px;margin:0 auto;padding:0 2rem}
+h1,h2,h3,.serif{font-family:'Fraunces',serif}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.92rem;padding:.85rem 1.6rem;border-radius:100px;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s;cursor:pointer;border:none}
+.btn-terra{background:var(--terra);color:#fff;box-shadow:0 8px 22px rgba(201,122,64,.35)}
+.btn-terra:hover{background:var(--terra2);transform:translateY(-2px)}
+.btn-out{background:transparent;border:1.5px solid rgba(29,59,42,.3);color:var(--pine)}
+.btn-out:hover{background:rgba(29,59,42,.06)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:72px;display:flex;align-items:center;background:rgba(245,240,230,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(29,59,42,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;width:100%}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.4rem;color:var(--pine);display:flex;align-items:center;gap:.5rem;letter-spacing:-.5px}
+.logo .leaf{width:22px;height:22px;background:var(--moss);border-radius:0 50% 50% 50%;transform:rotate(45deg);display:inline-block}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--ink);text-decoration:none;opacity:.75;transition:opacity .2s}
+.nav-links a:hover{opacity:1;color:var(--moss)}
+
+/* HERO */
+.hero{padding:9rem 0 4rem;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.74rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--terra);margin-bottom:1.4rem}
+.eyebrow::before{content:'';width:26px;height:2px;background:var(--terra);border-radius:2px}
+.hero h1{font-size:clamp(2.8rem,5.6vw,4.8rem);line-height:1.02;font-weight:600;color:var(--pine);letter-spacing:-1.5px;margin-bottom:1.4rem}
+.hero h1 em{font-style:italic;color:var(--moss)}
+.hero p.lead{font-size:1.12rem;color:#48543f;max-width:480px;margin-bottom:2rem}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-stats{display:flex;gap:2.6rem;margin-top:2.8rem;padding-top:2rem;border-top:1px solid rgba(29,59,42,.12)}
+.hstat .n{font-family:'Fraunces',serif;font-size:2rem;font-weight:700;color:var(--pine);line-height:1}
+.hstat .l{font-size:.74rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--mut);margin-top:.3rem}
+.hero-art{position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#bfe0c2 0%,#8fc59a 45%,#5a9266 100%)}
+#dioCanvas{width:100%;height:100%;display:block}
+.hero-badge{position:absolute;bottom:18px;left:18px;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);padding:.7rem 1.1rem;border-radius:14px;display:flex;align-items:center;gap:.6rem;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.hero-badge .star{color:var(--terra);font-size:1.1rem}
+.hero-badge b{font-family:'Fraunces',serif}
+
+/* MARQUEE */
+.strip{background:var(--pine);color:var(--cream);margin-top:3rem;padding:1rem 0;overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg) scale(1.04)}
+.strip .run{display:inline-block;animation:slide 26s linear infinite}
+.strip span{font-family:'Fraunces',serif;font-style:italic;font-size:1.1rem;margin:0 1.6rem;opacity:.92}
+.strip .dot{color:var(--leaf);font-style:normal}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTION */
+section{padding:6rem 0}
+.sec-head{max-width:640px;margin-bottom:3rem}
+.sec-head .eyebrow{color:var(--moss)}
+.sec-head .eyebrow::before{background:var(--moss)}
+.sec-head h2{font-size:clamp(2rem,3.6vw,3rem);font-weight:600;color:var(--pine);letter-spacing:-1px;line-height:1.08}
+.sec-head p{color:#566049;margin-top:1rem;font-size:1.05rem}
+
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.svc{background:#fff;border-radius:20px;padding:2rem 1.8rem;border:1px solid rgba(29,59,42,.07);transition:transform .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(29,59,42,.13)}
+.svc .ic{width:52px;height:52px;border-radius:14px;background:var(--cream2);display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;font-size:1.5rem}
+.svc h3{font-size:1.2rem;font-weight:600;color:var(--pine);margin-bottom:.5rem}
+.svc p{font-size:.92rem;color:#5d6650}
+.svc .price{margin-top:1rem;font-weight:600;color:var(--terra);font-size:.9rem}
+
+/* PROCESS */
+.process{background:var(--pine);color:var(--cream);border-radius:32px}
+.process .wrap{padding:4.5rem 3rem}
+.process .sec-head h2{color:var(--cream)}
+.process .sec-head .eyebrow{color:var(--leaf)}
+.process .sec-head .eyebrow::before{background:var(--leaf)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;margin-top:1rem}
+.step .num{font-family:'Fraunces',serif;font-size:2.4rem;color:var(--leaf);font-weight:700;line-height:1}
+.step h4{font-size:1.1rem;margin:.6rem 0 .4rem;color:#fff}
+.step p{font-size:.9rem;color:rgba(245,240,230,.7)}
+
+/* REVIEWS */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.rev{background:#fff;border-radius:20px;padding:2rem;border:1px solid rgba(29,59,42,.07)}
+.rev .stars{color:var(--terra);margin-bottom:.8rem;letter-spacing:2px}
+.rev p{font-size:.96rem;color:#3f4838;font-style:italic;font-family:'Fraunces',serif}
+.rev .who{margin-top:1.2rem;font-size:.82rem;font-weight:600;color:var(--mut);font-style:normal;font-family:'Inter'}
+
+/* QUOTE */
+.quote{background:linear-gradient(135deg,#234a32,#152c20)}
+.quote .wrap{padding:5rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.quote h2{color:#fff;font-size:clamp(2rem,3.4vw,2.8rem);font-weight:600;letter-spacing:-1px}
+.quote p{color:rgba(245,240,230,.8);margin-top:1rem}
+.quote .phone{display:inline-block;margin-top:1.4rem;font-family:'Fraunces',serif;font-size:1.8rem;color:var(--leaf);text-decoration:none}
+form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:2rem}
+.fg{margin-bottom:1rem}
+.fg label{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:rgba(245,240,230,.7);margin-bottom:.4rem}
+.fg input,.fg select,.fg textarea{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:.8rem 1rem;color:#fff;font-family:'Inter';font-size:.95rem;outline:none;transition:border .2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--leaf)}
+.fg select option{color:#000}
+form .btn{width:100%;justify-content:center;margin-top:.5rem}
+.form-done{display:none;text-align:center;color:#fff;padding:1.5rem}
+
+footer{background:var(--pine2);color:rgba(245,240,230,.7);padding:3rem 0;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;align-items:center}
+footer .logo{color:var(--cream)}
+
+@media(max-width:880px){
+  .hero-grid,.quote .wrap{grid-template-columns:1fr}
+  .hero-art{order:-1;max-width:420px;margin:0 auto}
+  .svc-grid,.rev-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+}
+</style>
+
+<style>
+.gallery{position:relative;background:#152c20;color:#fff}
+.gallery-pin{height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.gallery-head{text-align:center;margin-bottom:1.6rem;padding:0 1.5rem}
+.gallery-head .gk{font-family:'Fraunces',serif;letter-spacing:4px;text-transform:uppercase;color:#7cb342;font-size:.85rem;font-weight:700}
+.gallery-head h2{font-family:'Fraunces',serif;font-weight:800;text-transform:uppercase;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1;color:#fff;margin-top:.3rem}
+.gallery-head p{color:rgba(255,255,255,.6);margin-top:.5rem;font-size:.95rem}
+.gallery-track{display:flex;gap:1.1rem;padding:0 2.2rem;will-change:transform}
+.gtile{flex:0 0 clamp(240px,30vw,420px);height:56vh;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.45);background:#222}
+.gtile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.gph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1d3b2a,#2c2016);color:rgba(255,255,255,.45);font-family:'Inter',sans-serif;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;text-align:center;padding:1rem}
+.gtile:hover img{transform:scale(1.06)}
+.gtile .cap{position:absolute;left:0;right:0;bottom:0;padding:1.1rem 1.2rem;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-family:'Fraunces',serif;text-transform:uppercase;letter-spacing:1px;font-weight:700;font-size:1.1rem}
+.gtile .cap span{display:block;font-family:'Inter';text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem;color:rgba(255,255,255,.7);margin-top:.15rem}
+@media(max-width:860px){.gallery-pin{height:auto;padding:4rem 0}.gallery-track{overflow-x:auto;padding-bottom:1rem;-webkit-overflow-scrolling:touch}.gtile{height:46vh;flex-basis:80vw}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="logo"><span class="leaf"></span>EG Landscaping</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#quote">Get a Quote</a></li>
+  </ul>
+  <a href="#quote" class="btn btn-terra">Free Estimate</a>
+</div></nav>
+
+<header class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <div class="eyebrow">St. Louis &amp; St. Charles County</div>
+    <h1>Yards worth<br><em>coming home to.</em></h1>
+    <p class="lead">EG Landscaping &amp; Lawn Care designs, builds and maintains outdoor spaces across the St. Louis area — from weekly mowing to full landscape transformations. No job too small.</p>
+    <div class="hero-cta">
+      <a href="#quote" class="btn btn-terra">Get a Free Estimate</a>
+      <a href="#services" class="btn btn-out">See Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="n">100%</div><div class="l">Recommended</div></div>
+      <div class="hstat"><div class="n">Free</div><div class="l">Estimates</div></div>
+      <div class="hstat"><div class="n">31</div><div class="l">5★ Reviews</div></div>
+    </div>
+  </div>
+  <div class="hero-art">
+    <canvas id="dioCanvas"></canvas>
+    <div class="hero-badge"><span class="star">★★★★★</span><b>Locally owned</b></div>
+  </div>
+</div></div></header>
+
+<div class="strip"><div class="run">
+  <span>Lawn Care</span><span class="dot">✦</span><span>Landscape Design</span><span class="dot">✦</span><span>Mulch &amp; Beds</span><span class="dot">✦</span><span>Retaining Walls</span><span class="dot">✦</span><span>Seasonal Cleanup</span><span class="dot">✦</span><span>Sod &amp; Seeding</span><span class="dot">✦</span>
+  <span>Lawn Care</span><span class="dot">✦</span><span>Landscape Design</span><span class="dot">✦</span><span>Mulch &amp; Beds</span><span class="dot">✦</span><span>Retaining Walls</span><span class="dot">✦</span><span>Seasonal Cleanup</span><span class="dot">✦</span><span>Sod &amp; Seeding</span><span class="dot">✦</span>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">What we do</div>
+    <h2>From a fresh cut to a full transformation.</h2>
+    <p>One crew for everything green. Reliable maintenance and design-build projects, priced fairly with no surprises.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="svc"><div class="ic">🌱</div><h3>Lawn Care &amp; Mowing</h3><p>Weekly or bi-weekly mowing, edging, trimming and blow-off that keeps your lawn sharp all season.</p><div class="price">Free estimate</div></div>
+    <div class="svc"><div class="ic">🪴</div><h3>Landscape Design</h3><p>Custom plant beds, layouts and installs designed around your home, light and soil.</p><div class="price">Free design consult</div></div>
+    <div class="svc"><div class="ic">🍂</div><h3>Mulch &amp; Beds</h3><p>Fresh mulch, bed reshaping, weeding and edging for clean, defined borders.</p><div class="price">Quoted per yard</div></div>
+    <div class="svc"><div class="ic">🧱</div><h3>Retaining Walls</h3><p>Block and stone walls that hold grade, fix drainage and add usable space.</p><div class="price">Free estimate</div></div>
+    <div class="svc"><div class="ic">🍁</div><h3>Seasonal Cleanup</h3><p>Spring and fall leaf removal, gutter clearing and full property tidy-ups.</p><div class="price">Free estimate</div></div>
+    <div class="svc"><div class="ic">🌾</div><h3>Sod &amp; Seeding</h3><p>New sod, overseeding and aeration to thicken thin or patchy lawns.</p><div class="price">Quoted per project</div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="process"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">How it works</div>
+    <h2>Simple from hello to done.</h2>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="num">01</div><h4>Walk the property</h4><p>We meet you, look at the space and listen to what you want.</p></div>
+    <div class="step"><div class="num">02</div><h4>Clear estimate</h4><p>A written quote with no vague line items — you know the price up front.</p></div>
+    <div class="step"><div class="num">03</div><h4>We get to work</h4><p>Same crew every visit, on schedule, treating your yard like our own.</p></div>
+    <div class="step"><div class="num">04</div><h4>Keep it thriving</h4><p>Ongoing care plans so it looks this good all year, not just day one.</p></div>
+  </div>
+</div></div></div></section>
+
+
+<section class="gallery" id="work">
+  <div class="gallery-pin">
+    <div class="gallery-head"><div class="gk">Our Work</div><h2>Yards we've transformed</h2><p>A few recent projects across the St. Louis area.</p></div>
+    <div class="gallery-track">
+      <div class="gtile"><div class="gph">[ photo placeholder ]</div><div class="cap">Weekly Mowing<span>Crisp stripes, clean edges</span></div></div>
+      <div class="gtile"><div class="gph">[ photo placeholder ]</div><div class="cap">Garden Path<span>Stone walkway install</span></div></div>
+      <div class="gtile"><div class="gph">[ photo placeholder ]</div><div class="cap">Fresh Beds<span>Mulch and planting</span></div></div>
+      <div class="gtile"><div class="gph">[ photo placeholder ]</div><div class="cap">Shaped Up<span>Hedge and shrub trim</span></div></div>
+      <div class="gtile"><div class="gph">[ photo placeholder ]</div><div class="cap">Backyard Reno<span>Full landscape build</span></div></div>
+      <div class="gtile"><div class="gph">[ photo placeholder ]</div><div class="cap">Seasonal Cleanup<span>Leaves gone, lawn fresh</span></div></div>
+    </div>
+  </div>
+</section>
+<section id="reviews"><div class="wrap">
+  <div class="sec-head">
+    <div class="eyebrow">Neighbors love it</div>
+    <h2>100% recommended on Facebook.</h2>
+  </div>
+  <div class="rev-grid">
+    <div class="rev"><div class="stars">★★★★★</div><p>"They transformed our overgrown back yard into something we actually use. Fair price and they showed up exactly when they said."</p><div class="who">— Facebook Review</div></div>
+    <div class="rev"><div class="stars">★★★★★</div><p>"Reliable weekly mowing and the beds have never looked better. No job was too small for them."</p><div class="who">— Facebook Review</div></div>
+    <div class="rev"><div class="stars">★★★★★</div><p>"Built a retaining wall that fixed our drainage problem for good. Professional crew, clean work."</p><div class="who">— Facebook Review</div></div>
+  </div>
+</div></section>
+
+<section id="quote" class="quote"><div class="wrap">
+  <div>
+    <h2>Let's make your yard the best on the block.</h2>
+    <p>Tell us a little about your project and we'll get you a free estimate — usually same day.</p>
+    <a href="tel:3146096682" class="phone">(314) 609-6682</a>
+  </div>
+  <form name="quote" method="POST" data-netlify="true" id="quoteForm">
+    <input type="hidden" name="form-name" value="quote">
+    <div class="fg"><label for="n">Name</label><input id="n" name="name" required placeholder="Your name"></div>
+    <div class="fg"><label for="p">Phone</label><input id="p" name="phone" type="tel" required placeholder="(314) 000-0000"></div>
+    <div class="fg"><label for="s">Service</label><select id="s" name="service" required><option value="" disabled selected>Choose one</option><option>Lawn Care / Mowing</option><option>Landscape Design</option><option>Mulch &amp; Beds</option><option>Retaining Wall</option><option>Seasonal Cleanup</option><option>Sod / Seeding</option></select></div>
+    <div class="fg"><label for="m">Details</label><textarea id="m" name="details" rows="2" placeholder="What are you thinking?"></textarea></div>
+    <button type="submit" class="btn btn-terra">Request Free Estimate</button>
+  </form>
+  <div class="form-done" id="done"><h2>Got it! 🌿</h2><p>We'll reach out within the day at (314) 609-6682.</p></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="logo"><span class="leaf"></span>EG Landscaping &amp; Lawn Care</div>
+  <div>© 2026 · St. Louis, MO · <a href="tel:3146096682" style="color:var(--leaf);text-decoration:none">(314) 609-6682</a></div>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Hero diorama: a slowly-rotating low-poly landscaped yard (unique to EG)
+(function(){
+  if(!window.THREE)return;
+  var canvas=document.getElementById('dioCanvas');if(!canvas)return;
+  function size(){return {w:canvas.clientWidth||canvas.offsetWidth||520,h:canvas.clientHeight||canvas.offsetHeight||520}}
+  var d=size();
+  var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(d.w,d.h,false);
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  if('outputColorSpace' in renderer)renderer.outputColorSpace=THREE.SRGBColorSpace;
+  var scene=new THREE.Scene();
+  var cam=new THREE.PerspectiveCamera(38,d.w/d.h,0.1,100);cam.position.set(0,7.5,12);cam.lookAt(0,0.6,0);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x4a7a4a,0.9));
+  var sun=new THREE.DirectionalLight(0xfff1d0,1.25);sun.position.set(6,11,5);sun.castShadow=true;
+  sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-8;sun.shadow.camera.right=8;sun.shadow.camera.top=8;sun.shadow.camera.bottom=-8;sun.shadow.bias=-0.0006;scene.add(sun);
+
+  var world=new THREE.Group();scene.add(world);
+  var ground=new THREE.Mesh(new THREE.CylinderGeometry(6,6,1.2,48),new THREE.MeshStandardMaterial({color:0x6aa15a,roughness:1}));
+  ground.position.y=-0.6;ground.receiveShadow=true;world.add(ground);
+  var soil=new THREE.Mesh(new THREE.CylinderGeometry(6.02,5.7,0.7,48),new THREE.MeshStandardMaterial({color:0x6b4a2c,roughness:1}));
+  soil.position.y=-1.15;world.add(soil);
+  for(var i=0;i<5;i++){var pa=new THREE.Mesh(new THREE.CircleGeometry(0.8+Math.random()*0.9,16),new THREE.MeshStandardMaterial({color:0x568a47,roughness:1}));pa.rotation.x=-Math.PI/2;var a=Math.random()*6.28,r=Math.random()*3.8;pa.position.set(Math.cos(a)*r,0.02,Math.sin(a)*r);world.add(pa);}
+  var stoneMat=new THREE.MeshStandardMaterial({color:0xcdc7b6,roughness:.9});
+  for(var s=0;s<7;s++){var t=s/6;var st=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,0.14,12),stoneMat);st.position.set(-3.4+t*6.6,0.05,Math.sin(t*3.4)*1.7);st.receiveShadow=true;st.castShadow=true;world.add(st);}
+  var trunkMat=new THREE.MeshStandardMaterial({color:0x6e4a2a,roughness:1});
+  var greens=[0x2f6b2a,0x3c7e32,0x4f8a3f];
+  function tree(x,z,sc){var g=new THREE.Group();var tr=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.22,0.9,8),trunkMat);tr.position.y=0.45;tr.castShadow=true;g.add(tr);
+    for(var k=0;k<3;k++){var c=new THREE.Mesh(new THREE.ConeGeometry(0.9-k*0.22,1.1,9),new THREE.MeshStandardMaterial({color:greens[k],roughness:1,flatShading:true}));c.position.y=1.0+k*0.62;c.castShadow=true;g.add(c);}
+    g.position.set(x,0,z);g.scale.setScalar(sc);return g;}
+  world.add(tree(-2.6,-1.6,1.05));world.add(tree(2.7,-1.9,1.25));world.add(tree(-3.3,1.7,0.8));
+  function bush(x,z,sc,col){var b=new THREE.Mesh(new THREE.IcosahedronGeometry(0.55,1),new THREE.MeshStandardMaterial({color:col,roughness:1,flatShading:true}));b.position.set(x,0.4,z);b.scale.setScalar(sc);b.castShadow=true;return b;}
+  world.add(bush(1.6,1.9,1,0x5fa14a));world.add(bush(2.4,1.4,0.7,0x6fb356));world.add(bush(-1.4,2.4,0.85,0x57953f));world.add(bush(3.2,-0.4,0.7,0x6aa850));
+  for(var f=0;f<8;f++){var fl=new THREE.Mesh(new THREE.SphereGeometry(0.13,8,6),new THREE.MeshStandardMaterial({color:0xe08a3c,roughness:.8,emissive:0x40200a,emissiveIntensity:.3}));var fa=Math.random()*6.28,fr=1.5+Math.random()*3;fl.position.set(Math.cos(fa)*fr,0.32,Math.sin(fa)*fr);world.add(fl);}
+  var house=new THREE.Group();
+  var hb=new THREE.Mesh(new THREE.BoxGeometry(1.7,1.2,1.4),new THREE.MeshStandardMaterial({color:0xf0e9d8,roughness:.9}));hb.position.y=0.6;hb.castShadow=true;house.add(hb);
+  var roof=new THREE.Mesh(new THREE.ConeGeometry(1.45,0.9,4),new THREE.MeshStandardMaterial({color:0xb3672f,roughness:.9,flatShading:true}));roof.position.y=1.65;roof.rotation.y=Math.PI/4;roof.castShadow=true;house.add(roof);
+  house.position.set(0.2,0,-2.9);world.add(house);
+  var sd=new THREE.Mesh(new THREE.SphereGeometry(0.9,20,16),new THREE.MeshBasicMaterial({color:0xffe39a}));sd.position.set(-5,5.5,-4);scene.add(sd);
+
+  var visible=true;
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting},{threshold:.01}).observe(canvas);
+  addEventListener('resize',function(){var z=size();renderer.setSize(z.w,z.h,false);cam.aspect=z.w/z.h;cam.updateProjectionMatrix();},{passive:true});
+  var t0=performance.now();
+  (function loop(){requestAnimationFrame(loop);if(!visible)return;var t=(performance.now()-t0)/1000;world.rotation.y=t*0.18+0.3;world.position.y=Math.sin(t*0.8)*0.12;renderer.render(scene,cam);})();
+})();
+(function(){var f=document.getElementById('quoteForm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).catch(function(){});f.style.display='none';document.getElementById('done').style.display='block';});})();
+</script>
+
+<style>
+.fx-bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:9999;background:#c97a40;box-shadow:0 0 8px #c97a40}
+.rise{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.rise.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+window.addEventListener('load',function(){
+  var hasG=window.gsap&&window.ScrollTrigger;
+  if(hasG)gsap.registerPlugin(ScrollTrigger);
+  var bar=document.createElement('div');bar.className='fx-bar';document.body.appendChild(bar);
+  var lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({lerp:0.1,smoothWheel:true,smoothTouch:false,wheelMultiplier:1});window.__lenis=lenis;
+    if(hasG){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);}
+    else{(function r(t){lenis.raf(t);requestAnimationFrame(r);})();}
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length>1){var t=document.querySelector(id);if(t){e.preventDefault();lenis.scrollTo(t,{offset:-66,duration:1.1});}}});});
+  }
+  var tk=false;
+  function prog(){tk=false;var d=document.documentElement;var p=d.scrollTop/((d.scrollHeight-window.innerHeight)||1);bar.style.width=(Math.max(0,Math.min(1,p))*100)+'%';}
+  function onScroll(){if(!tk){tk=true;requestAnimationFrame(prog);}}
+  if(lenis)lenis.on('scroll',onScroll);else window.addEventListener('scroll',onScroll,{passive:true});
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:0.1,rootMargin:'0px 0px -6% 0px'}):null;
+  var sel='.svc,.pkg,.rev,.mrow,.srow,.step,.head,.sec-head,.trust .it,.statline>*,.hours,.addrbox,.menu,.medallion,.pkg-grid>*,.svc-grid>*,.rev-grid>*,.about .grid>*,.book .grid>*,.hero h1,.hero .tag,.hero p,.hero-inner p';
+  document.querySelectorAll(sel).forEach(function(el,i){el.classList.add('rise');el.style.transitionDelay=((i%5)*55)+'ms';if(io)io.observe(el);else el.classList.add('in');});
+  setTimeout(function(){document.querySelectorAll('.rise:not(.in)').forEach(function(e){if(e.getBoundingClientRect().top<window.innerHeight)e.classList.add('in');});},300);
+  setTimeout(function(){document.querySelectorAll('.rise:not(.in)').forEach(function(e){e.classList.add('in');});},2800);
+  if(hasG){
+    var track=document.querySelector('.gallery-track'),sec=document.querySelector('.gallery');
+    if(track&&sec&&window.innerWidth>860){
+      var amt=function(){return Math.max(0,track.scrollWidth-window.innerWidth+44);};
+      gsap.to(track,{x:function(){return -amt();},ease:'none',scrollTrigger:{trigger:sec,start:'top top',end:function(){return '+='+amt();},scrub:0.5,pin:'.gallery-pin',anticipatePin:1,invalidateOnRefresh:true}});
+      setTimeout(function(){ScrollTrigger.refresh();},450);
+    }
+  }
+});
+</script>
+
+</body>
+</html>
