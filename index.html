@@ -183,6 +183,46 @@ footer .logo{color:var(--cream)}
   <span>Lawn Care</span><span class="dot">✦</span><span>Landscape Design</span><span class="dot">✦</span><span>Mulch &amp; Beds</span><span class="dot">✦</span><span>Retaining Walls</span><span class="dot">✦</span><span>Seasonal Cleanup</span><span class="dot">✦</span><span>Sod &amp; Seeding</span><span class="dot">✦</span>
 </div></div>
 
+<style>
+.story{position:relative;height:560vh;background:#0f1f15;padding:0}
+.story-pin{position:sticky;top:0;height:100vh;overflow:hidden}
+#egStoryCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.story-veil{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 28% 60%,transparent 36%,rgba(8,18,11,.66) 100%)}
+.story-wrap{position:absolute;inset:0;z-index:3;display:flex;align-items:center}
+.story-wrap .inner{max-width:1180px;margin:0 auto;padding:0 2.4rem;width:100%;position:relative}
+.sbeat{position:absolute;max-width:560px;opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.sbeat.in{opacity:1;transform:none}
+.sbeat .bk{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:#c97a40;font-weight:700;margin-bottom:.9rem}
+.sbeat h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.2rem,5vw,4rem);line-height:1.03;color:#f5f0e6;letter-spacing:-1px}
+.sbeat h2 em{font-style:italic;color:#7cb342}
+.sbeat p{font-size:1.02rem;color:rgba(245,240,230,.82);margin-top:1.1rem;line-height:1.7;max-width:440px}
+.sbrail{position:absolute;right:2.2rem;top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;gap:13px}
+.sbrail i{width:8px;height:8px;border-radius:50%;background:rgba(245,240,230,.25);transition:all .3s;display:block}
+.sbrail i.on{background:#7cb342;transform:scale(1.4)}
+@media(max-width:860px){
+  .story{height:auto}
+  .story-pin{position:relative;height:auto;overflow:visible}
+  #egStoryCanvas{position:relative;width:100%;height:60vh;background:radial-gradient(circle at 50% 42%,#1a3322,#0d1b12)}
+  .story-veil,.sbrail{display:none}
+  .story-wrap{position:relative;display:block}
+  .story-wrap .inner{padding:2.4rem 1.6rem}
+  .sbeat{position:relative;opacity:1;transform:none;max-width:none;padding:1.5rem 0;border-top:1px solid rgba(245,240,230,.12)}
+}
+</style>
+<section class="story" id="story">
+  <div class="story-pin">
+    <canvas id="egStoryCanvas"></canvas>
+    <div class="story-veil"></div>
+    <div class="sbrail"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="story-wrap"><div class="inner">
+      <div class="sbeat in"><div class="bk">The transformation &middot; 01</div><h2>It starts as a patch of <em>dirt.</em></h2><p>Bare ground, tired grass, a yard nobody really uses. Every project begins exactly here.</p></div>
+      <div class="sbeat"><div class="bk">The transformation &middot; 02</div><h2>We shape the <em>land.</em></h2><p>Grade it level and lay a clean stone path &mdash; the bones of a yard that finally works.</p></div>
+      <div class="sbeat"><div class="bk">The transformation &middot; 03</div><h2>Beds, mulch &amp; <em>color.</em></h2><p>Fresh beds, shaped shrubs and pops of seasonal color fill in around the edges.</p></div>
+      <div class="sbeat"><div class="bk">The transformation &middot; 04</div><h2>The canopy <em>fills in.</em></h2><p>Trees and full plantings bring shade, privacy and real life to the property.</p></div>
+      <div class="sbeat"><div class="bk">The transformation &middot; 05</div><h2>A yard worth <em>coming home to.</em></h2><p>Sunlit, lush and built to last &mdash; maintained by the same crew, all season long.</p></div>
+    </div></div>
+  </div>
+</section>
 <section id="services"><div class="wrap">
   <div class="sec-head">
     <div class="eyebrow">What we do</div>
@@ -319,6 +359,68 @@ footer .logo{color:var(--cream)}
 <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+window.addEventListener('load',function(){
+  if(!window.THREE)return;
+  var canvas=document.getElementById('egStoryCanvas');if(!canvas)return;
+  var isMobile=window.matchMedia('(max-width:860px)').matches;
+  try{var _t=document.createElement('canvas');if(!(_t.getContext('webgl')||_t.getContext('experimental-webgl')))return;}catch(e){return;}
+  function size(){return {w:canvas.clientWidth||canvas.offsetWidth||800,h:canvas.clientHeight||canvas.offsetHeight||600};}
+  var d=size();
+  var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:!isMobile});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.3:2));renderer.setSize(d.w,d.h,false);
+  renderer.shadowMap.enabled=!isMobile;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  if('outputColorSpace' in renderer)renderer.outputColorSpace=THREE.SRGBColorSpace;
+  var scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0f1f15,18,44);
+  var cam=new THREE.PerspectiveCamera(42,d.w/d.h,0.1,140);
+  scene.add(new THREE.HemisphereLight(0xcfe8ff,0x33502f,0.95));
+  var sun=new THREE.DirectionalLight(0xfff1d0,1.35);sun.position.set(7,12,6);sun.castShadow=!isMobile;
+  if(sun.castShadow){sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-9;sun.shadow.camera.right=9;sun.shadow.camera.top=9;sun.shadow.camera.bottom=-9;sun.shadow.bias=-0.0006;}
+  scene.add(sun);
+  var world=new THREE.Group();scene.add(world);
+  var soil=new THREE.Mesh(new THREE.CylinderGeometry(6,6,1,48),new THREE.MeshStandardMaterial({color:0x6b4a2c,roughness:1}));soil.position.y=-0.5;soil.receiveShadow=true;world.add(soil);
+  var grass=new THREE.Mesh(new THREE.CylinderGeometry(5.95,5.95,1.02,48),new THREE.MeshStandardMaterial({color:0x6aa15a,roughness:1}));grass.position.y=-0.49;grass.receiveShadow=true;grass.userData.base=1;grass.scale.set(1,0.001,1);world.add(grass);
+  var stoneMat=new THREE.MeshStandardMaterial({color:0xcdc7b6,roughness:.9});var stones=[];
+  for(var s=0;s<7;s++){var t=s/6;var st=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,0.14,14),stoneMat);st.position.set(-3.4+t*6.6,0.04,Math.sin(t*3.4)*1.7);st.receiveShadow=true;st.userData.base=1;st.scale.setScalar(0.001);stones.push(st);world.add(st);}
+  var trunkMat=new THREE.MeshStandardMaterial({color:0x6e4a2a,roughness:1});var greens=[0x2f6b2a,0x3c7e32,0x4f8a3f];
+  function tree(x,z,sc){var g=new THREE.Group();var tr=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.22,0.9,8),trunkMat);tr.position.y=0.45;tr.castShadow=true;g.add(tr);for(var k=0;k<3;k++){var c=new THREE.Mesh(new THREE.ConeGeometry(0.9-k*0.22,1.1,9),new THREE.MeshStandardMaterial({color:greens[k],roughness:1,flatShading:true}));c.position.y=1.0+k*0.62;c.castShadow=true;g.add(c);}g.position.set(x,0,z);g.userData.base=sc;g.scale.setScalar(0.001);return g;}
+  function bush(x,z,sc,col){var b=new THREE.Mesh(new THREE.IcosahedronGeometry(0.55,1),new THREE.MeshStandardMaterial({color:col,roughness:1,flatShading:true}));b.position.set(x,0.4,z);b.castShadow=true;b.userData.base=sc;b.scale.setScalar(0.001);return b;}
+  var trees=[tree(-2.6,-1.6,1.05),tree(2.7,-1.9,1.25),tree(-3.3,1.7,0.8)];trees.forEach(function(o){world.add(o);});
+  var bushes=[bush(1.6,1.9,1,0x5fa14a),bush(2.4,1.4,0.7,0x6fb356),bush(-1.4,2.4,0.85,0x57953f),bush(3.2,-0.4,0.7,0x6aa850)];bushes.forEach(function(o){world.add(o);});
+  var flowers=[];for(var f=0;f<10;f++){var fl=new THREE.Mesh(new THREE.SphereGeometry(0.13,8,6),new THREE.MeshStandardMaterial({color:0xe08a3c,roughness:.8,emissive:0x40200a,emissiveIntensity:.3}));var fa=Math.random()*6.28,fr=1.5+Math.random()*3.2;fl.position.set(Math.cos(fa)*fr,0.3,Math.sin(fa)*fr);fl.userData.base=1;fl.scale.setScalar(0.001);flowers.push(fl);world.add(fl);}
+  var house=new THREE.Group();var hb=new THREE.Mesh(new THREE.BoxGeometry(1.7,1.2,1.4),new THREE.MeshStandardMaterial({color:0xf0e9d8,roughness:.9}));hb.position.y=0.6;hb.castShadow=true;house.add(hb);var roof=new THREE.Mesh(new THREE.ConeGeometry(1.45,0.9,4),new THREE.MeshStandardMaterial({color:0xb3672f,roughness:.9,flatShading:true}));roof.position.y=1.65;roof.rotation.y=Math.PI/4;roof.castShadow=true;house.add(roof);house.position.set(0.2,0,-2.9);house.userData.base=1;house.scale.setScalar(0.001);world.add(house);
+  var sd=new THREE.Mesh(new THREE.SphereGeometry(0.9,20,16),new THREE.MeshBasicMaterial({color:0xffe39a}));sd.position.set(-5,5.5,-5);sd.userData.base=1;sd.scale.setScalar(0.001);scene.add(sd);
+  function ss(a,b,x){x=(x-a)/(b-a);x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);}
+  function setScale(o,v){var s=(o.userData.base||1)*v;if(o===grass){o.scale.set(1,Math.max(0.0001,v),1);}else{o.scale.setScalar(Math.max(0.0001,s));}o.visible=v>0.01;}
+  function lerp(a,b,t){return a+(b-a)*t;}
+  function applyCam(p){var cz=lerp(8,14,ss(0,1,p)),cy=lerp(2.4,8.2,ss(0,1,p)),ang=-0.5+p*1.15;cam.position.set(Math.sin(ang)*cz,cy,Math.cos(ang)*cz);cam.lookAt(0,0.7,0);}
+  var prog=0;
+  if(window.gsap&&window.ScrollTrigger&&!isMobile){
+    gsap.registerPlugin(ScrollTrigger);
+    var dots=document.querySelectorAll('.sbrail i'),beats=document.querySelectorAll('.sbeat');
+    ScrollTrigger.create({trigger:'.story',start:'top top',end:'bottom bottom',pin:'.story-pin',scrub:0.6,anticipatePin:1,invalidateOnRefresh:true,
+      onUpdate:function(self){prog=self.progress;var idx=Math.min(4,Math.floor(self.progress*5));
+        beats.forEach(function(b,i){b.classList.toggle('in',i===idx);});
+        dots.forEach(function(dt,i){dt.classList.toggle('on',i===idx);});}});
+    setTimeout(function(){ScrollTrigger.refresh();},500);
+  }
+  var vis=true;if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;},{threshold:0.01}).observe(canvas);
+  var t0=performance.now();
+  function render(){requestAnimationFrame(render);if(!vis)return;
+    var p=prog;if(isMobile){p=(((performance.now()-t0)/1000)%15)/15;}
+    setScale(grass,ss(0.12,0.32,p));
+    stones.forEach(function(o,i){setScale(o,ss(0.18+i*0.012,0.34,p));});
+    bushes.forEach(function(o,i){setScale(o,ss(0.36+i*0.02,0.56,p));});
+    flowers.forEach(function(o,i){setScale(o,ss(0.4+i*0.012,0.6,p));});
+    trees.forEach(function(o,i){setScale(o,ss(0.58+i*0.03,0.82,p));});
+    setScale(house,ss(0.78,0.94,p));setScale(sd,ss(0.82,1,p));
+    world.rotation.y=0.25+Math.sin(p*0.6)*0.06;
+    applyCam(p);renderer.render(scene,cam);}
+  addEventListener('resize',function(){var z=size();renderer.setSize(z.w,z.h,false);cam.aspect=z.w/z.h;cam.updateProjectionMatrix();},{passive:true});
+  render();
+});
+</script>
+
 <script>
 window.addEventListener('load',function(){
   var hasG=window.gsap&&window.ScrollTrigger;
